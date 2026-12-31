@@ -51,3 +51,11 @@ Then say **"model my house."** Claude asks what you need, draws a floor plan for
 | `references/building.md` | Measuring from photos, walls, furniture, cameras |
 | `assets/starter/` | The working sample house and the engine behind it |
 | `scripts/render.mjs` | Takes pictures of the page so Claude can check its work |
+
+## Credit
+
+Made by Claude with Leanne Luce for [Club Luce](https://clubluce.com).
+
+## License
+
+[MIT](LICENSE)

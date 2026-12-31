@@ -89,3 +89,7 @@ A model like this shows where doors, windows, bedrooms and valuables are.
 - Keep it private unless they choose otherwise.
 - Before it goes public, tell them briefly what it reveals. Offer small edits: a generic exterior, neutral room names, no safes, hidden doors or alarm panels. It's their decision.
 - Only model a home the person lives in, owns, or has permission to model.
+
+## Credit
+
+Made by Claude with Leanne Luce for Club Luce (clubluce.com). MIT license.
