@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;color-scheme:light;--ink:#262320;background:#f3c6ae;color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}
+h1,h2{font-family:Syne,"DM Sans",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+#c{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
+main{position:relative;z-index:1;pointer-events:none}
+section{height:170vh;padding:0 clamp(16px,5vw,72px)}
+section>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;padding-bottom:5vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="3D miniature of the house"></canvas>
+<style>
+section:first-child>div{align-items:flex-start;padding-top:clamp(40px,11vh,110px)}
+h1{font-size:clamp(38px,4.8vw,64px);font-weight:800;max-width:9em}
+header p{margin:14px 0 0;font-weight:500;max-width:17em}@media(max-width:700px){h1 br{display:none}h1{font-size:34px}header p{max-width:none}}
+.chip{width:min(264px,100%);background:#fff;box-shadow:0 14px 34px rgba(30,20,15,.22);pointer-events:auto}
+.chip i{display:block;height:44px;background:var(--p)}
+.chip b{display:block;font:500 14px/1.3 "DM Sans",sans-serif;padding:10px 16px 0;color:#625b54}
+.chip h2{font-size:23px;font-weight:700;padding:3px 16px 0}
+.chip p{margin:0;padding:4px 16px 14px;font-size:15px;line-height:1.45}
+@media(max-width:700px){section>div{align-items:flex-end;padding-bottom:16px}section:first-child>div{padding-top:34px}
+.chip{display:grid;grid-template-columns:36px 1fr;width:100%}.chip i{height:auto;grid-row:1/4}.chip b{padding-top:9px}.chip h2{font-size:21px}.chip p{padding-bottom:11px}}
+</style>
+<main></main>
+<style>
+nav{position:fixed;z-index:2;right:max(6px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:grid}
+nav a{width:44px;height:44px;display:grid;place-items:center}
+nav a::before{content:"";width:14px;height:14px;background:var(--p);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);transition:transform .25s}
+nav a[aria-current]::before{transform:scale(1.7)}
+nav a:focus-visible{outline:3px solid #262320}
+@media(max-width:700px){nav{display:none}}
+#msg{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;background:#fff;padding:8px 14px;font-size:15px;font-weight:500}
+</style>
+<nav aria-label="Rooms"></nav>
+<style>
+#tools{position:fixed;z-index:2;right:14px;top:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font:500 15px "DM Sans",sans-serif;pointer-events:none}
+#tools>*{pointer-events:auto;box-shadow:0 4px 14px rgba(30,20,15,.2)}
+#kit,#projects{display:flex;margin:0;background:#fff}#projects[hidden],#kit[hidden]{display:none}
+#kit label{position:relative;cursor:pointer}#kit input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#kit b{display:grid;place-items:center;min-height:44px;padding:0 16px;font-weight:500}#kit input:checked+b{background:#262320;color:#fff}#kit input:focus-visible+b{outline:3px solid #3f6fd0;outline-offset:-3px}
+#tools button{min-height:44px;padding:0 16px;border:0;border-radius:0;background:#fff;color:#262320;font:inherit;cursor:pointer}#tools button:focus-visible{outline:3px solid #3f6fd0;outline-offset:-3px}
+#zoom{display:grid;background:#fff}#zoom[hidden]{display:none}#zoom button{width:44px;padding:0;font-size:22px}
+#projects{flex-wrap:wrap;justify-content:flex-end}#projects button{padding:0 13px}@media(max-width:700px){#projects button{padding:0 9px;font-size:14px}}
+#row{display:flex;gap:8px;box-shadow:none!important}#row>button,.sw{box-shadow:0 4px 14px rgba(30,20,15,.2)}.sw{display:flex;margin:0;background:#fff;padding:0 4px}.sw[hidden]{display:none}.sw label{position:relative;display:grid;place-items:center;width:40px;height:44px;cursor:pointer}.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.sw i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}.sw input:checked+i{outline:2px solid #262320;outline-offset:3px}.sw input:focus-visible+i{outline:3px solid #3f6fd0;outline-offset:3px}
+#projects button[data-here]{box-shadow:inset 0 -4px #262320}
+#hint{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 32px);margin:0;padding:10px 16px;background:#fff;font-size:15px;line-height:1.4;text-align:center;text-wrap:balance;box-shadow:0 4px 14px rgba(30,20,15,.2);pointer-events:none}#hint[hidden]{display:none}
+#c{touch-action:pan-y pinch-zoom;cursor:grab}#c.held{cursor:grabbing}.free #c{touch-action:none}.free main,.free nav{visibility:hidden}.free #look{background:#262320;color:#fff}
+@media(min-width:701px){#tools{right:64px}}
+@media(max-width:700px){.hero:not(.free) #tools{top:auto;bottom:max(24px,env(safe-area-inset-bottom));left:20px;right:auto;align-items:flex-start;flex-direction:column-reverse}}
+</style>
+<div id="tools"><form id="kit" aria-label="Show the house" autocomplete="off"><label><input type="radio" name="k" value="now" checked><b>Now</b></label><label><input type="radio" name="k" value="plan"><b>Planned</b></label></form>
+<div id="projects" role="group" aria-label="Planned projects" hidden></div>
+<div id="row"><div id="swatches"></div><button id="look" type="button">Look around</button></div><div id="zoom" role="group" aria-label="Zoom" hidden><button type="button" value=".72" aria-label="Zoom in">+</button><button type="button" value="1.4" aria-label="Zoom out">&minus;</button></div></div><p id="hint" hidden></p>
+<div id="msg" role="status">Building the house…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="house.js"></script>
+</body></html>
