@@ -31,9 +31,12 @@ These vary by country and by the age of the house. Phone photos make rooms look 
 - Openings are `[start, end, bottom, top, kind]` in feet **from the start of that wall**, in order. `'w'` window, `'d'` doorway with trim, `'o'` plain opening.
 - Give exterior materials `outside(M(...))` so they don't get baseboards.
 - Faces are .25 ft from the wall's line. Put furniture and pictures in front of that.
+- A `'d'` opening is only a hole with trim. Fill the front door, and any door that shows, with `door(group, material, x, z, width, height, turn, swing)`; `x,z` is the hinge.
 - Doors set back or flush matters to people. Check the photo for which wall a door really sits in.
 
 One wall can have different colors in different rooms: build it as two walls end to end.
+
+For an apartment, use a flat slab for the ceiling and lift it like a roof. Skip the yard if there isn't one.
 
 ## Furniture
 
@@ -49,9 +52,10 @@ Keep the palette soft and matte. Use shared materials: fewer materials draw fast
 
 One entry in `stops` per room. Stop 0 is the title screen.
 
-- `cam` for a room: above it and toward the front, looking down about 45 degrees, far enough back to see all four corners. Start about 18 ft above the floor and 15 ft from the middle of the room. `look` is the middle of the room, about 3 ft up.
+- `cam` for a room: above it and toward the front, looking down about 45 degrees, far enough back to see all four corners. For a big room, start about 18 ft above the floor and 15 ft from the middle of the room. `look` is the middle of the room, about 3 ft up.
+- Small rooms (under about 14 ft deep, front to back) need a steeper view, or the near wall hides them: start 22–25 ft above the floor and only 6–8 ft in front of the middle. Kitchens, bathrooms, bedrooms and most apartment rooms are like this.
 - A caption covers the lower left on a computer and the bottom on a phone. Keep the subject clear of it.
-- A near wall that blocks the view means the camera is too low.
+- A near wall that blocks the view means the camera is too low or too far forward.
 - `layers` lifts groups away. `{g:roof, away:[[.55,3.3]]}` means gone between stops .55 and 3.3. Lift each upper floor while the tour is below it.
 - `via` adds camera points between stops if the path cuts through something.
 - `night:1` on the last stop makes a dusk ending with the windows lit.

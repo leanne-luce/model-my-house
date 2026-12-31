@@ -14,7 +14,7 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
  let b=fs.readFileSync(f);if(f.endsWith('index.html'))b=b.toString().replaceAll('https://cdn.jsdelivr.net/npm/three@0.160.0/','/three/').replace(/<link[^>]*fonts[^>]*>/g,'');
  r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':'application/octet-stream'});r.end(b)});
 await new Promise(ok=>srv.listen(0,ok));
-const exe=['/usr/bin/google-chrome','/usr/bin/chromium','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(f=>fs.existsSync(f));
+const exe=['/usr/bin/google-chrome','/usr/bin/chromium','/opt/pw-browsers/chromium','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(f=>fs.existsSync(f));
 const br=await chromium.launch({executablePath:exe,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
 const p=await br.newPage({viewport:{width:size[0],height:size[1]},reducedMotion:'reduce'});
 p.on('console',m=>['error','warning'].includes(m.type())&&!/GL Driver|GPU stall/.test(m.text())&&console.log(m.text().slice(0,300)));p.on('pageerror',e=>console.log('ERROR',e.message));

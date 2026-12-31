@@ -1,5 +1,5 @@
 /* SAMPLE HOUSE. An invented two-story cottage that shows how everything fits together. Replace all of it with the real house. */
-import {THREE,S,M,lines,planks,tiles,outside,base,G,B,C,cyl,ball,prism,floor,wall,shaker,plant,picture,piece,start} from './engine.js';
+import {THREE,S,M,lines,planks,tiles,outside,base,G,B,C,cyl,ball,prism,floor,wall,door,shaker,plant,picture,piece,start} from './engine.js';
 
 /* 1. Sizes, in feet. Front is +z. */
 const W=10,D=8,Y1=1.5,H=8,Y2=Y1+H+.6;                 // half width, half depth, first floor height, wall height, second floor height
@@ -7,7 +7,7 @@ const W=10,D=8,Y1=1.5,H=8,Y2=Y1+H+.6;                 // half width, half depth,
 /* 2. Materials, named for what they are */
 const m={siding:outside(M('#fff',{map:lines('#dfe3dc','#b9c0b6',3)})),roof:M('#5d5f63'),grass:M('#8ba566'),path:M('#b9b2a4'),leaf:M('#6d8a55'),bark:M('#6e4d38'),
  oakFloor:M('#fff',{map:planks(['#c98f55','#bd8349','#d39a61'])}),tile:M('#fff',{map:tiles('#e9e4d8','#b9b09f',2)}),plaster:M('#eee7d8'),blue:M('#c2d5da'),wood:M('#6b4429'),cream:M('#ece2cf'),
- sofa:M('#5f7f96'),rug:M('#c98a5a'),white:M('#f6f4ee'),counter:M('#8b8783'),steel:M('#c3c7c8',{roughness:.5}),art:M('#b9583a'),linen:M('#ddd0b8'),cabinet:M('#5c7466')};
+ sofa:M('#5f7f96'),rug:M('#c98a5a'),white:M('#f6f4ee'),counter:M('#8b8783'),steel:M('#c3c7c8',{roughness:.5}),art:M('#b9583a'),linen:M('#ddd0b8'),cabinet:M('#5c7466'),frontDoor:M('#b9583a')};
 
 /* 3. Groups. One per floor, one for the roof, and a Now / Next pair for every project */
 const site=G(),F1=G(S,0,Y1,0),F2=G(S,0,Y2,0),roof=G(S,0,Y2+H,0),kitNow=G(F1),kitNext=G(F1);
@@ -21,6 +21,7 @@ for(const x of[-8,-5.5,5.5,8])ball(site,m.leaf,x,1,D+1.6,1.1,.85);
 /* 5. Walls. Openings: [start, end, bottom, top, 'w' window | 'd' doorway | 'o' opening], measured along the wall */
 floor(F1,m.oakFloor,-W,-D,2,D);floor(F1,m.tile,2,-D,W,D);
 wall(F1,-W,D,W,D,H,m.siding,m.plaster,[[3,6.5,2.4,6.9,'w'],[8.5,11.5,0,6.9,'d'],[14,17,2.4,6.9,'w']]);
+door(F1,m.frontDoor,-1.35,D,2.7);
 wall(F1,-W,-D,W,-D,H,m.plaster,m.siding,[[4,7.5,2.4,6.9,'w'],[14.5,17.5,3.6,6.9,'w']]);
 wall(F1,-W,-D,-W,D,H,m.siding,m.plaster,[[6,10,2.4,6.9,'w']]);
 wall(F1,W,-D,W,D,H,m.plaster,m.siding,[[9,12,2.4,6.9,'w']]);

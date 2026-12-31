@@ -60,5 +60,5 @@ nav a:focus-visible{outline:3px solid #262320}
 <div id="row"><div id="swatches"></div><button id="look" type="button">Look around</button></div><div id="zoom" role="group" aria-label="Zoom" hidden><button type="button" value=".72" aria-label="Zoom in">+</button><button type="button" value="1.4" aria-label="Zoom out">&minus;</button></div></div><p id="hint" hidden></p>
 <div id="msg" role="status">Building the house…</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="house.js"></script>
+<script type="module" src="house.js" onerror="document.getElementById('msg').textContent='This page can’t open by itself. Ask Claude for the one-file version.'"></script>
 </body></html>

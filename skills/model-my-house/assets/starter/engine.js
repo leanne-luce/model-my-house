@@ -49,6 +49,11 @@ export function wall(p,x0,z0,x1,z1,h,A,Bm,op=[],baseboard=true){const m=base;
  if(baseboard){let q=0;const s=[A.userData.outside?0:.29,Bm.userData.outside?0:-.29].filter(Boolean);for(const[a,b]of[...op.filter(o=>o[2]<.5),[L,L]]){if(a-q>.1)for(const z of s)B(g,m.trim,(q+a)/2,0,z,a-q,.45,.08);q=b}}
  B(g,m.trim,L/2,h,0,L+.5,.12,.56);return g}
 
+/* A door to fill a 'd' opening. x,z is the hinge; the door runs along +x from there, then turns by ry, like a wall. swing opens it, in radians.
+   Start it .15 ft in from the edge of the opening and make it .3 ft narrower */
+export function door(p,mt,x,z,w,h=6.8,ry=0,swing=0){const g=G(p,x,0,z,ry+swing);C(g,mt,w/2,.05,0,w,h,.16,.03);
+ for(const s of[-1,1]){for(const[y,t]of[[.6,2.2],[3.4,h-4]])for(const f of[.28,.72])C(g,mt,w*f,y,s*.09,w*.32,t,.06,.02);ball(g,base.brass,w-.25,3.2,s*.17,.1)}return g}
+
 /* ---------- a few furniture starters: change or replace freely ---------- */
 export function shaker(p,mt,x,y,z,w,h,knob=1){C(p,mt,x,y,z,w,h,.1,.03);const r=.17;for(const s of[-1,1])B(p,mt,x+s*(w/2-r/2),y,z+.08,r,h,.07);for(const q of[y,y+h-r])B(p,mt,x,q,z+.08,w,r,.07);if(knob)ball(p,base.brass,x+knob*(w/2-.09),y+h*.72,z+.18,.07)}
 export function plant(p,pot,leaf,x,y,z,s=1){cyl(p,pot,x,y,z,.32*s,.25*s,.55*s);for(let i=0;i<9;i++){const a=i*2.4;ball(p,leaf,x+Math.cos(a)*.32*s,y+(.8+i*.14)*s,z+Math.sin(a)*.32*s,.27*s,.6)}}

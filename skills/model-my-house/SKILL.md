@@ -13,6 +13,7 @@ The starter kit does the hard parts. You supply the house.
 - `assets/starter/engine.js`: shapes, walls, windows, lighting, tour, switch, swatches, touch controls, overlap warnings. Usually untouched.
 - `assets/starter/house.js`: an invented sample house. Replace all of it.
 - `scripts/render.mjs`: takes pictures of the page so you can check your work.
+- `scripts/onefile.mjs`: packs the page into one HTML file the person can open.
 - `references/building.md`: how to measure from photos, place walls and furniture, and aim cameras. Read it before step 3.
 
 ## 1. Interview
@@ -60,14 +61,14 @@ Set up the render script once (instructions are at the top of the file), then:
 
 - Render every stop at 1000x640 and 390x780, in Now, and the project rooms in Planned.
 - Render straight down for each floor and compare it with the agreed plan.
-- Look at the pictures. Fix anything floating, buried in a wall, blocking a door, or hidden behind a caption.
+- Look at the pictures. Fix anything floating, buried in a wall, blocking a door, or hidden behind a caption or a near wall. You should see the floor and the main furniture in every room.
 - Fix or explain every overlap warning.
 
 If you can't run the script, say that you haven't been able to see the page and ask for screenshots.
 
 ## 5. Deliver
 
-Publish the three files as one page if you have a tool for it, and keep it private. Otherwise send them as files; opening `index.html` directly may not work, because browsers block local scripts, so explain that it needs a web host or a small local server.
+Publish the page if you have a tool for it, and keep it private. If the tool takes a single file, or you're sending the page as a file, pack it first: `node scripts/onefile.mjs <page folder> house.html`. That one file opens with a double-click and needs the internet. Never send the three separate files to open at home: browsers block them and the page won't load. If you can't run the script, put the contents of `engine.js` and `house.js` into the page by hand.
 
 Tell them what you guessed, then ask for corrections in plain words: "the basement door is set back a foot" is perfect.
 

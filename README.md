@@ -18,7 +18,7 @@ It's real 3D made with [three.js](https://threejs.org), so one thing can change 
 
 ## Install
 
-**Claude app:** download [`model-my-house.skill`](model-my-house.skill) and add it as a skill, if your account allows custom skills.
+**Claude app:** download [`model-my-house.zip`](https://github.com/leanne-luce/model-my-house/raw/main/model-my-house.zip) and add it as a skill, if your account allows custom skills. Don't unzip it. ([`model-my-house.skill`](model-my-house.skill) is the same file under another name.)
 
 **Claude Code:** copy the folder into your skills folder.
 
@@ -51,6 +51,7 @@ Then say **"model my house."** Claude asks what you need, draws a floor plan for
 | `references/building.md` | Measuring from photos, walls, furniture, cameras |
 | `assets/starter/` | The working sample house and the engine behind it |
 | `scripts/render.mjs` | Takes pictures of the page so Claude can check its work |
+| `scripts/onefile.mjs` | Packs the page into one file you can open |
 
 ## Credit
 
